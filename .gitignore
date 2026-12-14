@@ -1,12 +1,14 @@
-﻿node_modules/
+node_modules/
 .next/
 build/
 dist/
 .env*
+!.env.example
 venv/
 __pycache__/
 *.sqlite
 *.db
 faiss_index/
+vector_index.json
 .pytest_cache/
 .venv/
