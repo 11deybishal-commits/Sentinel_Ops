@@ -2,464 +2,378 @@
   <img src="docs/diagrams/hld_architecture.png" alt="SentinelOps Architecture" width="800"/>
 </p>
 
-<h1 align="center">🛡️ SentinelOps</h1>
+<h1 align="center">SentinelOps</h1>
 
 <p align="center">
-  <strong>Enterprise-Grade AI-Powered Incident Intelligence Platform</strong>
+  <strong>AI-Powered Incident Intelligence &amp; Root-Cause Diagnostics Platform</strong>
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#tech-stack">Tech Stack</a> •
-  <a href="#getting-started">Getting Started</a> •
-  <a href="#api-reference">API Reference</a> •
-  <a href="#system-design">System Design</a>
+  <a href="https://frontend-ashen-one-33.vercel.app/">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-frontend--ashen--one--33.vercel.app-7DD900?style=for-the-badge&labelColor=0A0B0A" alt="Live Demo"/>
+  </a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python"/>
-  <img src="https://img.shields.io/badge/node-18+-green.svg" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/FastAPI-0.111+-teal.svg" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/Next.js-16-black.svg" alt="Next.js"/>
-  <img src="https://img.shields.io/badge/LangGraph-0.1+-purple.svg" alt="LangGraph"/>
-  <img src="https://img.shields.io/badge/license-MIT-orange.svg" alt="License"/>
+  <a href="https://frontend-ashen-one-33.vercel.app/"><strong>Launch App</strong></a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#design-system">Design System</a> ·
+  <a href="#how-it-works">How It Works</a> ·
+  <a href="#api-reference">API Reference</a> ·
+  <a href="#local-development">Local Setup</a> ·
+  <a href="#deployment">Deployment</a>
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15-0A0B0A?style=flat-square&logo=next.js" alt="Next.js 15"/>
+  <img src="https://img.shields.io/badge/React-19-0A0B0A?style=flat-square&logo=react" alt="React 19"/>
+  <img src="https://img.shields.io/badge/FastAPI-0.115+-0A0B0A?style=flat-square&logo=fastapi" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/LangGraph-0.2+-0A0B0A?style=flat-square" alt="LangGraph"/>
+  <img src="https://img.shields.io/badge/Gemini-2.5_Flash-7DD900?style=flat-square&labelColor=0A0B0A" alt="Gemini 2.5 Flash"/>
+  <img src="https://img.shields.io/badge/Deploy-Vercel_%2B_Render-0A0B0A?style=flat-square" alt="Vercel + Render"/>
+</p>
+
+> **Live Deployment:** [https://frontend-ashen-one-33.vercel.app/](https://frontend-ashen-one-33.vercel.app/)  
+> **Demo Access:** `ops@sentinelops.io` / `SentinelOps!2026` (or click **Demo Sign In**)  
+> *Note: Hosted on Render free tier — the first request after idle periods may take 30–50 seconds while the API wakes up.*
 
 ---
 
-## 🚀 Overview
+## Overview
 
-**SentinelOps** is a production-ready, full-stack incident management platform that leverages **autonomous AI agents** to diagnose, investigate, and resolve infrastructure incidents in real-time. Built with a modern decoupled architecture, it combines a high-performance FastAPI backend with a premium Next.js frontend and a LangGraph-powered multi-agent intelligence pipeline.
+**SentinelOps** is a full-stack incident management and site reliability platform built around a clean, decoupled architecture:
 
-When an incident is reported, SentinelOps automatically triggers a background AI analysis pipeline that:
-1. Searches historical incidents using **semantic vector search** (FAISS + HuggingFace embeddings)
-2. Generates a comprehensive **root cause analysis** using LLaMa 3.3 70B via Groq Cloud
-3. Provides **actionable recommendations** for incident resolution
+- **Frontend:** Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS v4 + TanStack Query + Framer Motion + Recharts
+- **Backend:** FastAPI + Async SQLAlchemy (SQLite / `aiosqlite`) + JWT Auth (`bcrypt` + `python-jose`)
+- **AI & Retrieval:** LangGraph tool-calling state machine powered by **Google Gemini (`gemini-2.5-flash`)** grounded by a persistent local hybrid TF-IDF / BM25-inspired retrieval index over past incidents, runbooks, SOPs, and postmortems
 
----
-
-## ✨ Features
-
-### Core Platform
-| Feature | Description |
-|---------|-------------|
-| 🔐 **Enterprise Authentication** | JWT-based auth with bcrypt password hashing, RBAC, and session management |
-| 📊 **Real-time Dashboard** | Live stats, recent incidents table, activity feed, and AI capabilities overview |
-| 🎫 **Incident Management** | Full CRUD with severity/status tracking, search, and advanced filtering |
-| 🔔 **Smart Notifications** | Interactive notification panel with real-time incident alerts and dismiss actions |
-| 🔍 **Global Command Palette** | Ctrl+K / ⌘K powered search across all incidents with instant results |
-| 📚 **Knowledge Base** | Document upload interface for runbooks, SOPs, and log files |
-| ⚙️ **Settings Dashboard** | Profile management, security overview, notifications config, integrations status |
-
-### AI Intelligence
-| Feature | Description |
-|---------|-------------|
-| 🤖 **Autonomous Investigation** | LangGraph multi-agent system with supervisor + tool nodes |
-| 🧠 **LLM-Powered Analysis** | LLaMa 3.3 70B via Groq Cloud for expert-level incident diagnosis |
-| 📑 **Vector Retrieval** | FAISS-based semantic search over historical incidents and knowledge base |
-| ⚡ **Background Processing** | Non-blocking AI analysis via FastAPI BackgroundTasks |
-| 🔄 **Auto-Status Updates** | Incidents automatically transition to "investigating" when AI analysis completes |
-
-### UX / Design
-| Feature | Description |
-|---------|-------------|
-| 🎨 **Premium UI** | Glassmorphism effects, gradient accents, and curated color palette |
-| ✨ **Micro-animations** | Framer Motion powered transitions, hover effects, and layout animations |
-| 📱 **Responsive Design** | Mobile-first approach with adaptive layouts |
-| ⌨️ **Keyboard Navigation** | Full keyboard shortcut support (⌘K search, Escape to close) |
-| 🕐 **Accurate Timestamps** | UTC-aware relative time display ("just now", "5m ago", "2h ago") |
+When an incident is reported, SentinelOps persists it immediately, indexes it for retrieval, and launches a non-blocking background LangGraph pipeline that correlates historical incidents and runbooks before saving a structured Markdown diagnostic report and confidence score back to the database.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
-### High-Level Design (HLD)
+### System & Deployment Topology
 
-<p align="center">
-  <img src="docs/diagrams/hld_architecture.png" alt="High-Level Architecture" width="800"/>
-</p>
+```mermaid
+flowchart LR
+    USER["Operator Browser"] --> VERCEL["Next.js 15 Frontend (Vercel)"]
+    VERCEL -- "Same-Origin Rewrite<br/>/api/v1/*" --> RENDER["FastAPI Backend (Render)"]
 
-SentinelOps follows a **three-tier decoupled architecture**:
+    subgraph Backend["Application Layer"]
+        AUTH["JWT Auth & RBAC<br/>bcrypt + HS256"]
+        INC["Incidents API<br/>CRUD · Stats · Copilot"]
+        KB["Knowledge Base API<br/>Upload · Search · Index"]
+        AGENT["LangGraph Worker<br/>BackgroundTasks"]
+    end
 
+    RENDER --> AUTH
+    RENDER --> INC
+    RENDER --> KB
+    INC --> AGENT
+
+    subgraph Intelligence["AI & Retrieval"]
+        GEMINI["Google Gemini 2.5 Flash<br/>(Optional Groq fallback)"]
+        INDEX["Hybrid TF-IDF Index<br/>vector_index.json"]
+    end
+
+    AGENT --> GEMINI
+    AGENT --> INDEX
+    KB --> INDEX
+    INC --> INDEX
+
+    subgraph Data["Persistence"]
+        SQLITE[("SQLite (Async)<br/>User · Incident · KnowledgeDocument")]
+    end
+
+    AUTH --> SQLITE
+    INC --> SQLITE
+    KB --> SQLITE
 ```
-┌─────────────────────────────────────────────────────────┐
-│  PRESENTATION    Next.js 16 + React 19 + TanStack Query │
-├─────────────────────────────────────────────────────────┤
-│  APPLICATION     FastAPI + LangGraph + Groq AI          │
-├─────────────────────────────────────────────────────────┤
-│  DATA            SQLite + FAISS Vector Store             │
-└─────────────────────────────────────────────────────────┘
-```
 
-### Low-Level Design (LLD)
+Why the same-origin rewrite proxy?
+In [`frontend/next.config.ts`](frontend/next.config.ts), Next.js rewrites `/api/v1/:path*` to `${BACKEND_URL}/api/v1/:path*`. Browser traffic talks exclusively to the Vercel origin, eliminating client-side CORS configuration drift while keeping the backend URL configurable per environment.
+
+### Low-Level Design Reference
 
 <p align="center">
   <img src="docs/diagrams/lld_design.png" alt="Low-Level Design" width="800"/>
 </p>
 
-### System Design — Request Flow
-
 <p align="center">
   <img src="docs/diagrams/system_design_flow.png" alt="System Design Flow" width="800"/>
 </p>
 
-### AI Agent Pipeline (LangGraph State Machine)
+---
+
+## How It Works
+
+### Autonomous Incident Investigation Pipeline (LangGraph)
 
 ```mermaid
-graph TB
-    START([🟢 Incident Created]) --> SUPERVISOR
+stateDiagram-v2
+    [*] --> IncidentCreated: POST /api/v1/incidents/
+    IncidentCreated --> Indexed: Store in SQLite + vector_index.json
+    Indexed --> Supervisor: BackgroundTasks.add_task()
 
-    subgraph Pipeline["🤖 LangGraph Multi-Agent Pipeline"]
-        SUPERVISOR["🧠 Supervisor Agent<br/>LLaMa 3.3 70B via Groq"]
-        DECISION{"has_tool_calls?"}
-        TOOLS["🔧 Tool Node<br/>search_similar_incidents()"]
-        
-        SUPERVISOR --> DECISION
-        DECISION -- "Yes" --> TOOLS
-        TOOLS -- "Results" --> SUPERVISOR
-        DECISION -- "No" --> REPORT
-    end
+    state "LangGraph StateGraph" as LG {
+        Supervisor --> CheckToolCalls
+        CheckToolCalls --> ToolNode: tool_calls && rounds < 3
+        ToolNode --> Supervisor: search_similar_incidents()
+        CheckToolCalls --> FinalReport: Synthesis complete
+    }
 
-    REPORT["📄 Final Diagnostic Report"] --> DB
-    DB[(💾 Update Incident<br/>ai_analysis + status)]
-
-    style Pipeline fill:#FFF8F0,stroke:#E07020,stroke-width:2px
-    style SUPERVISOR fill:#FFF0DE,stroke:#E07020
-    style TOOLS fill:#FFDDB8,stroke:#E07020
+    FinalReport --> PersistReport: Parse Confidence % + Markdown
+    PersistReport --> [*]: Status -> investigating
 ```
 
-### Component Architecture
+1. **Report & Persist:** Operator submits an incident via the Dashboard **Dispatch** module or the **Report Incident** modal. FastAPI validates the payload, writes it to SQLite (`status="open"`), and indexes title + description into `vector_index.json`.
+2. **Background Investigation:** FastAPI schedules `run_incident_analysis_sync` via `BackgroundTasks` so the API returns `201 Created` immediately without blocking the UI.
+3. **Tool-Augmented Reasoning:** The LangGraph `supervisor` node (`gemini-2.5-flash`) calls `search_similar_incidents` (capped at 3 tool rounds to prevent runaway loops) to retrieve relevant runbooks, SOPs, postmortems, and past incidents.
+4. **Structured Output:** Gemini returns a standardized Markdown diagnostic report containing:
+   - `Executive Summary`
+   - `Root Cause Hypothesis`
+   - `Evidence & Historical Correlation`
+   - `Immediate Mitigation Steps`
+   - `Verification & Prevention`
+   - `Confidence: <score>%`
+5. **Re-indexing & Live Polling:** The backend extracts the confidence score, sets `status="investigating"`, persists the report, re-indexes the full diagnostic text, and the frontend slide-over drawer polls until analysis lands.
 
-```mermaid
-graph LR
-    subgraph Frontend["Next.js 16 Frontend"]
-        AUTH_PAGE["Auth Page<br/>Login / Register"]
-        DASHBOARD["Dashboard<br/>Stats + Table + Feed"]
-        INCIDENTS["Incidents<br/>Search + Filter + CRUD"]
-        KNOWLEDGE["Knowledge Base<br/>Upload + Search"]
-        SETTINGS["Settings<br/>Profile + Security"]
-        TOPBAR["TopBar<br/>Nav + Search + Notifs"]
-    end
+### RAG Knowledge Retrieval
 
-    subgraph Backend["FastAPI Backend"]
-        AUTH_API["Auth API<br/>/auth/login<br/>/auth/register<br/>/auth/me"]
-        INCIDENT_API["Incident API<br/>CRUD + Background AI"]
-        DEPS["Dependencies<br/>JWT Validation"]
-    end
+To stay fast, deterministic, and within Render's 512 MB free-tier memory budget (without loading ~1 GB PyTorch/HuggingFace runtimes), [`vectorstore.py`](backend/app/core/vectorstore.py) implements a thread-safe persistent hybrid TF-IDF cosine-similarity index:
+- Chunks uploaded runbooks/SOPs/logs (`900` chars, `120` char overlap)
+- Strips stopwords and computes normalized TF-IDF vectors on demand
+- Supports instant `add_document`, `delete_document`, and `similarity_search` with zero cold-start model downloads
 
-    subgraph Data["Data Layer"]
-        SQLITE[(SQLite)]
-        FAISS[(FAISS Index)]
-    end
+### Interactive SRE Copilot
 
-    AUTH_PAGE --> AUTH_API
-    DASHBOARD --> INCIDENT_API
-    INCIDENTS --> INCIDENT_API
-    AUTH_API --> SQLITE
-    INCIDENT_API --> SQLITE
-    INCIDENT_API --> FAISS
+From the Dashboard **Ask Copilot** tab, operators can query `POST /api/v1/incidents/copilot` to ask questions across the live incident snapshot and top retrieved knowledge documents, receiving grounded Markdown answers with source tags.
 
-    style Frontend fill:#F0F9FF,stroke:#3B82F6
-    style Backend fill:#FFF8F0,stroke:#E07020
-    style Data fill:#F0FDF4,stroke:#10B981
+---
+
+## Design System
+
+SentinelOps uses a crisp, architectural **Swiss-institutional** visual system anchored on three core colors:
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| **Obsidian** | `#0A0B0A` | Top navigation bar, active segmented tabs, slide-over drawer header |
+| **Pure White Canvas** | `#FFFFFF` | Primary workspace surfaces separated by crisp `1px` `#E4E7E4` hairlines |
+| **Acid Lime Signal** | `#7DD900` | Brand mark, primary actions, active nav indicator, AI investigation pulse, healthy status |
+| **Ink / Muted Slate** | `#0C0E0D` / `#848B86` | Split-tone tabular KPI numerals (bold integer + muted decimal/unit) |
+
+**Design & Motion Principles:**
+- Sharp `2px` border radius and hairline grids instead of heavy drop shadows or stacked card chrome
+- `Inter` (`300` light display headings, tight negative tracking) paired with `JetBrains Mono` (`tabular-nums`) for IDs, timestamps, services, and SLA figures
+- Subtle Framer Motion transitions (`EditorialHeading` masked entrance + expanding lime rule + hover sheen sweep, `layoutId` spring-animated tab indicators, ambient float on the right-anchored SVG optical lime-glass cascade, and lime left-border row hover accents)
+- Safe-zone composition keeping all typography on clean white space, never overlapping decorative elements
+
+---
+
+## Routes & Features
+
+| Route | Purpose |
+|-------|---------|
+| `/` | Split-screen Operator Auth Portal (`Sign In` / `Register` / `Demo Sign In`) |
+| `/dashboard` | Split command hero (`Fleet Availability`, **Dispatch** / **Ask Copilot** / **Snapshot** tabs), 4-column KPI strip, Recent Incidents table, 7-day volume chart, Service Health Pulse |
+| `/heatmap` | Real-time service health matrix (`nominal`, `watch`, `degraded`, `critical`) computed from active incident severity |
+| `/incidents` | Filterable incident ledger (status, severity, service, environment, text search) with slide-over diagnostic drawer, inline status/severity updates, re-run AI, and delete |
+| `/knowledge` | Knowledge Base manager for runbooks, SOPs, postmortems, and logs — supports Markdown creation, file uploads (`.md`, `.txt`, `.log`, `.json`, `.csv`, `.yaml`), preview, and live semantic search |
+| `/analytics` | Reliability metrics (`AI Coverage`, `Mean Confidence`, `MTTR`), 7-day trajectory area chart, severity & workflow distribution charts |
+| `/settings` | Live infrastructure status (`Model`, `Database`, `Index`), profile update, and password change |
+
+**Global Shell Utilities:**
+- `Ctrl+K` / `⌘K` Command Palette searching incidents, runbooks, and navigation routes
+- Environment filter (`ALL` / `PROD` / `STAGE` / `DEV`) scoped across dashboard telemetry, heat map, and incidents
+- Live active alerts notification panel with dismiss actions
+
+---
+
+## Tech Stack
+
+### Frontend (`frontend/`)
+| Library | Role |
+|---------|------|
+| **Next.js 15** (App Router) | Framework, static prerendering, `/api/v1/*` rewrite proxy |
+| **React 19** & **TypeScript 5** | UI architecture & strict typing |
+| **Tailwind CSS v4** | Design token theme (`@theme inline`) & responsive hairline layout |
+| **TanStack Query v5** | Caching, background polling, mutations, invalidation |
+| **Framer Motion v12** | Heading choreography, `layoutId` tab indicators, panel transitions |
+| **Recharts v2** | Area and bar telemetry visualizations |
+| **Lucide React** | Crisp stroke iconography |
+
+### Backend (`backend/`)
+| Library | Role |
+|---------|------|
+| **FastAPI** + **Uvicorn** | Async REST API & background task execution |
+| **SQLAlchemy 2.0 (async)** + `aiosqlite` + `greenlet` | Async ORM & SQLite driver |
+| **Pydantic v2** + `pydantic-settings` | Validation, UTC ISO serialization, env config |
+| **python-jose** + **bcrypt** | HS256 JWT tokens & direct bcrypt hashing |
+| **LangGraph** + `langchain-google-genai` | Multi-step tool-calling agent with Google Gemini 2.5 Flash |
+
+---
+
+## API Reference
+
+### Health & System
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `GET` | `/health` | Service health, version, environment, active AI engine | No |
+| `GET` | `/api/v1/auth/system-status` | Database, LLM, and vector index counts | Yes |
+
+### Authentication
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `POST` | `/api/v1/auth/login` | OAuth2 form login returning JWT access token | No |
+| `POST` | `/api/v1/auth/register` | Register a new operator account | No |
+| `GET` | `/api/v1/auth/me` | Fetch active user profile | Yes |
+| `PATCH` | `/api/v1/auth/me` | Update operator full name | Yes |
+| `POST` | `/api/v1/auth/change-password` | Verify current password and update bcrypt hash | Yes |
+
+### Incidents & AI Copilot
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `GET` | `/api/v1/incidents/stats` | KPIs, 7-day trend, severity/status counts, service health matrix | Yes |
+| `POST` | `/api/v1/incidents/copilot` | RAG-backed Gemini query over live incidents and runbooks | Yes |
+| `GET` | `/api/v1/incidents/` | List incidents (`status`, `severity`, `service`, `environment`, `search`) | Yes |
+| `POST` | `/api/v1/incidents/` | Create incident, index it, and trigger background AI analysis | Yes |
+| `GET` | `/api/v1/incidents/{id}` | Retrieve single incident and Markdown diagnostic report | Yes |
+| `PATCH` | `/api/v1/incidents/{id}` | Update title, description, status, severity, service, owner | Yes |
+| `DELETE` | `/api/v1/incidents/{id}` | Delete incident and remove from retrieval index | Yes |
+| `POST` | `/api/v1/incidents/{id}/analyze` | Re-run Gemini + LangGraph diagnosis on demand | Yes |
+
+### Knowledge Base
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `GET` | `/api/v1/knowledge/` | List documents (`category`, `search`) | Yes |
+| `POST` | `/api/v1/knowledge/` | Create and index a Markdown document | Yes |
+| `POST` | `/api/v1/knowledge/upload` | Upload & index file (`.md`, `.txt`, `.log`, `.json`, `.csv`, `.yaml`, ≤ 2 MB) | Yes |
+| `GET` | `/api/v1/knowledge/search` | Semantic TF-IDF search (`q`, `limit`) returning relevance scores | Yes |
+| `DELETE` | `/api/v1/knowledge/{id}` | Delete document and purge its indexed chunks | Yes |
+
+---
+
+## Project Structure
+
+```text
+Sentinel_Ops/
+├── render.yaml                          # Render Blueprint for backend deployment
+├── backend/
+│   ├── requirements.txt                 # Lean production dependencies
+│   ├── .env.example                     # Backend environment template
+│   └── app/
+│       ├── main.py                      # FastAPI app, lifespan seeding, CORS
+│       ├── agents/
+│       │   ├── graph.py                 # LangGraph supervisor + tool state machine
+│       │   └── tools.py                 # search_similar_incidents tool
+│       ├── api/
+│       │   ├── deps.py                  # JWT auth dependencies
+│       │   └── v1/
+│       │       ├── api.py               # Router registration
+│       │       ├── auth.py              # Auth, profile, password, system-status
+│       │       ├── incidents.py         # CRUD, stats, copilot, AI analysis trigger
+│       │       └── knowledge.py         # Knowledge CRUD, upload, semantic search
+│       ├── core/
+│       │   ├── config.py                # Pydantic settings, production SECRET_KEY guard
+│       │   ├── llm.py                   # Gemini 2.5 Flash factory (Groq fallback)
+│       │   ├── security.py              # bcrypt hashing & HS256 JWT helpers
+│       │   └── vectorstore.py           # Persistent hybrid TF-IDF retrieval engine
+│       ├── db/
+│       │   ├── session.py               # Async SQLAlchemy engine & session maker
+│       │   └── seed.py                  # Idempotent demo user, runbooks, incidents
+│       ├── models/                      # User, Incident, KnowledgeDocument ORM models
+│       └── schemas/                     # Pydantic v2 request/response schemas
+├── frontend/
+│   ├── next.config.ts                   # Env-driven /api/v1/* rewrite proxy
+│   ├── vercel.json                      # Vercel framework config
+│   ├── .env.example                     # Frontend environment template
+│   └── src/
+│       ├── app/
+│       │   ├── page.tsx                 # Split-screen Auth Portal
+│       │   ├── layout.tsx               # Fonts (Inter, JetBrains Mono) & metadata
+│       │   ├── globals.css              # Swiss editorial theme & hover utilities
+│       │   ├── providers.tsx            # QueryClient + AuthProvider
+│       │   └── (platform)/
+│       │       ├── layout.tsx           # Protected shell + TopBar + Cmd+K + drawer
+│       │       ├── dashboard/page.tsx   # Split command hero, KPI strip, recent table
+│       │       ├── heatmap/page.tsx     # Service health matrix
+│       │       ├── incidents/page.tsx   # Filterable incident ledger
+│       │       ├── knowledge/page.tsx   # Runbook manager & semantic search
+│       │       ├── analytics/page.tsx   # Trajectory & distribution charts
+│       │       └── settings/page.tsx    # Engine status, profile, password
+│       ├── components/
+│       │   ├── layout/                  # TopBar, CommandPalette
+│       │   ├── incidents/               # CreateIncidentDialog, IncidentDetailDrawer
+│       │   └── ui/                      # BrandMark, LimeGlassCascade, badges, motion
+│       └── lib/                         # API client, AuthContext, types, utilities
+└── docs/
+    ├── SYSTEM_DESIGN.md
+    └── diagrams/                        # Architecture & security diagrams
 ```
 
 ---
 
-## 🛠️ Tech Stack
-
-### Backend
-
-| Technology | Version | Purpose |
-|-----------|---------|---------|
-| **Python** | 3.11+ | Runtime |
-| **FastAPI** | 0.111+ | ASGI web framework |
-| **Uvicorn** | 0.30+ | ASGI server |
-| **SQLAlchemy** | 2.0+ | Async ORM |
-| **aiosqlite** | 0.20+ | Async SQLite driver |
-| **Alembic** | 1.13+ | Database migrations |
-| **Pydantic** | 2.7+ | Data validation & serialization |
-| **python-jose** | 3.3+ | JWT token handling |
-| **passlib + bcrypt** | — | Password hashing |
-| **LangGraph** | 0.1+ | Multi-agent orchestration |
-| **LangChain** | 0.2+ | LLM framework |
-| **langchain-groq** | 0.1+ | Groq LLM integration |
-| **FAISS** | 1.8+ | Vector similarity search |
-| **HuggingFace** | — | Embedding models (BGE-M3) |
-
-### Frontend
-
-| Technology | Version | Purpose |
-|-----------|---------|---------|
-| **Next.js** | 16.2 | React meta-framework (Turbopack) |
-| **React** | 19.2 | UI library |
-| **TypeScript** | 5+ | Type safety |
-| **TanStack Query** | 5+ | Server state management |
-| **Framer Motion** | 12+ | Animations & transitions |
-| **Tailwind CSS** | 4+ | Utility-first styling |
-| **shadcn/ui (base-ui)** | — | Component library |
-| **react-hook-form** | 7+ | Form management |
-| **Zod** | 4+ | Schema validation |
-| **Lucide React** | 1+ | Icon library |
-
----
-
-## 🏃 Getting Started
+## Local Development
 
 ### Prerequisites
+- Python 3.11+
+- Node.js 18+
+- Google Gemini API Key (`GEMINI_API_KEY`)
 
-- **Python 3.11+** with pip
-- **Node.js 18+** with npm
-- **Groq API Key** (free at [console.groq.com](https://console.groq.com))
-
-### 1. Clone & Configure
-
-```bash
-git clone https://github.com/your-repo/sentinelops.git
-cd sentinelops
-```
-
-### 2. Backend Setup
-
+### 1. Backend
 ```bash
 cd backend
-
-# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
+# Windows: .\venv\Scripts\activate
+source venv/bin/activate
 
-# Install dependencies
 pip install -r requirements.txt
-pip install sentence-transformers  # Required for embeddings
-
-# Configure environment
 cp .env.example .env
-# Edit .env and add your GROQ_API_KEY
+# Add GEMINI_API_KEY (and set ENVIRONMENT=development)
+
+uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload
 ```
 
-**`.env` Configuration:**
-
-```env
-PROJECT_NAME="SentinelOps"
-SQLITE_DB_PATH="sqlite.db"
-GROQ_API_KEY="gsk_your_groq_api_key_here"
-SECRET_KEY=your_secret_key_here
-```
-
-### 3. Frontend Setup
-
+### 2. Frontend
 ```bash
 cd frontend
-
-# Install dependencies
 npm install
-```
-
-### 4. Run the Application
-
-**Terminal 1 — Backend (port 8000):**
-```bash
-cd backend
-.\venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-**Terminal 2 — Frontend (port 3000):**
-```bash
-cd frontend
 npm run dev
 ```
 
-### 5. Access the Platform
-
-- **Frontend:** [http://localhost:3000](http://localhost:3000)
-- **Backend API:** [http://localhost:8000](http://localhost:8000)
-- **API Docs (Swagger):** [http://localhost:8000/api/v1/openapi.json](http://localhost:8000/api/v1/openapi.json)
-- **Health Check:** [http://localhost:8000/health](http://localhost:8000/health)
+Open [http://localhost:3010](http://localhost:3010). By default, Next.js proxies `/api/v1/*` to `http://127.0.0.1:8010`.
 
 ---
 
-## 📡 API Reference
+## Deployment
 
-### Authentication
+### Backend (Render)
+1. Push the repository to GitHub.
+2. In Render, choose **New → Blueprint** and select the repo — Render automatically detects [`render.yaml`](render.yaml).
+3. Configure environment variables:
 
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| `POST` | `/api/v1/auth/login` | OAuth2 token login | ❌ |
-| `POST` | `/api/v1/auth/register` | Create new user | ❌ |
-| `GET`  | `/api/v1/auth/me` | Get current user | ✅ |
+| Variable | Description |
+|----------|-------------|
+| `GEMINI_API_KEY` | Google Gemini API key (required for AI analysis & Copilot) |
+| `GEMINI_MODEL` | Defaults to `gemini-2.5-flash` |
+| `SECRET_KEY` | Auto-generated by Render; startup fails in `production` if left default |
+| `ENVIRONMENT` | `production` |
+| `CORS_ORIGINS` | Your Vercel URL (e.g. `https://frontend-ashen-one-33.vercel.app`) |
+| `ALLOW_VERCEL_PREVIEWS` | `true` to allow `*.vercel.app` origins |
+| `SEED_DEMO` | `true` to seed demo account and sample data on fresh DB |
+| `DATA_DIR` | Optional persistent disk path (e.g. `/var/data`) |
 
-### Incidents
+### Frontend (Vercel)
+1. Import the repository into Vercel and set **Root Directory** to `frontend`.
+2. Add environment variable:
+   - `BACKEND_URL` → your deployed Render service URL (no trailing slash).
+3. Deploy — all `/api/v1/*` requests proxy securely through Vercel to Render.
 
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| `POST` | `/api/v1/incidents/` | Create incident + trigger AI | ✅ |
-| `GET`  | `/api/v1/incidents/` | List all incidents | ✅ |
-| `GET`  | `/api/v1/incidents/{id}` | Get incident by ID | ✅ |
-
-### Example: Create Incident
-
-```bash
-curl -X POST http://localhost:8000/api/v1/incidents/ \
-  -H "Authorization: Bearer YOUR_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "Production API Gateway Timeout",
-    "description": "Multiple services experiencing 504 timeout errors.",
-    "severity": "critical"
-  }'
-```
-
-### Response Schema
-
-```json
-{
-  "id": "550e8400-e29b-41d4-a716-446655440000",
-  "title": "Production API Gateway Timeout",
-  "description": "Multiple services experiencing 504 timeout errors.",
-  "status": "investigating",
-  "severity": "critical",
-  "ai_analysis": "## Root Cause Hypothesis\n\nBased on analysis...",
-  "created_at": "2026-07-13T09:30:00Z",
-  "updated_at": "2026-07-13T09:35:12Z"
-}
-```
+> On Render's free tier, filesystem storage is ephemeral, so SQLite data and `vector_index.json` reset on redeploy (the idempotent seed restores baseline data automatically). Attach a Render Disk and set `DATA_DIR=/var/data` for persistence across deploys.
 
 ---
 
-## 📐 System Design
+## License
 
-> 📄 **Full system design documentation is available in [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md)**
-
-### Key Design Decisions
-
-| Decision | Rationale |
-|----------|-----------|
-| **SQLite over PostgreSQL** | Zero-config dev setup; easily swappable for production |
-| **FAISS over Qdrant/Pinecone** | Local-first, no external service dependency |
-| **BackgroundTasks over Celery** | Lightweight; sufficient for single-server deployment |
-| **JWT over Session** | Stateless auth; horizontal scalability |
-| **LangGraph over raw LangChain** | Structured state machine with built-in tool loop |
-| **Groq over OpenAI** | Ultra-fast inference (< 1s for 70B model) |
-| **base-ui over Radix** | shadcn v4 default; React 19 compatible |
-
-### Database ER Diagram
-
-```
-┌─────────────────────┐        ┌─────────────────────────┐
-│       USER          │        │       INCIDENT           │
-├─────────────────────┤        ├─────────────────────────┤
-│ PK  id (UUID)       │        │ PK  id (UUID)            │
-│     email (UNIQUE)  │        │ IDX title                │
-│     hashed_password │        │     description          │
-│     full_name       │        │ IDX status               │
-│     is_active       │        │ IDX severity             │
-│     is_superuser    │        │     ai_analysis          │
-│     created_at (UTC)│        │     created_at (UTC)     │
-│     updated_at (UTC)│        │     updated_at (UTC)     │
-└─────────────────────┘        └─────────────────────────┘
-```
-
-### Security Architecture
-
-```
-Client → CORS Policy → JWT Guard → Route Handler → Pydantic Validation → Database
-  │                       │
-  │                     bcrypt
-  │                    (passwords)
-  ▼
-localStorage (token)
-```
-
----
-
-## 📁 Project Structure
-
-```
-sentinelops/
-├── backend/
-│   ├── app/
-│   │   ├── main.py              # FastAPI app factory
-│   │   ├── core/
-│   │   │   ├── config.py        # Environment settings
-│   │   │   ├── security.py      # JWT + bcrypt utilities
-│   │   │   ├── llm.py           # Groq LLM factory
-│   │   │   └── vectorstore.py   # FAISS manager
-│   │   ├── api/
-│   │   │   ├── deps.py          # Auth dependencies
-│   │   │   └── v1/
-│   │   │       ├── auth.py      # Auth endpoints
-│   │   │       └── incidents.py # Incident CRUD + AI
-│   │   ├── models/
-│   │   │   ├── base.py          # SQLAlchemy base
-│   │   │   ├── user.py          # User model
-│   │   │   └── incident.py      # Incident model
-│   │   ├── schemas/             # Pydantic schemas
-│   │   ├── agents/
-│   │   │   ├── graph.py         # LangGraph pipeline
-│   │   │   └── tools.py         # FAISS search tool
-│   │   └── db/
-│   │       └── session.py       # Async DB engine
-│   ├── faiss_index/             # Vector store data
-│   ├── requirements.txt
-│   └── .env
-│
-├── frontend/
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── page.tsx         # Auth (login/register)
-│   │   │   ├── layout.tsx       # Root layout + metadata
-│   │   │   ├── providers.tsx    # QueryClient + Auth
-│   │   │   └── (dashboard)/
-│   │   │       ├── layout.tsx   # Protected layout
-│   │   │       ├── dashboard/   # Main dashboard
-│   │   │       ├── incidents/   # Incident management
-│   │   │       ├── knowledge/   # Knowledge base
-│   │   │       └── settings/    # User settings
-│   │   ├── components/
-│   │   │   ├── layout/          # TopBar (nav, search, notifs)
-│   │   │   ├── dashboard/       # StatCard, IncidentTable, ActivityFeed
-│   │   │   ├── incidents/       # CreateIncidentDialog
-│   │   │   └── ui/              # shadcn primitives
-│   │   └── lib/
-│   │       ├── api.ts           # API client
-│   │       ├── auth-context.tsx # Auth state
-│   │       └── utils.ts         # Utilities
-│   ├── package.json
-│   └── next.config.ts
-│
-└── docs/
-    ├── SYSTEM_DESIGN.md         # Full architecture docs
-    └── diagrams/
-        ├── hld_architecture.png # High-Level Design
-        ├── lld_design.png       # Low-Level Design
-        └── system_design_flow.png # System flow diagram
-```
-
----
-
-## 🔮 Roadmap
-
-| Phase | Feature | Status |
-|-------|---------|--------|
-| ✅ Phase 1 | Core backend (FastAPI + SQLAlchemy + JWT) | Complete |
-| ✅ Phase 2 | Frontend dashboard (Next.js + React 19) | Complete |
-| ✅ Phase 3 | AI agent pipeline (LangGraph + Groq) | Complete |
-| ✅ Phase 4 | Notifications, search, and UX polish | Complete |
-| 🔜 Phase 5 | Knowledge base upload + vector indexing | In Progress |
-| 📋 Phase 6 | Email/Slack webhook notifications | Planned |
-| 📋 Phase 7 | PostgreSQL migration + Redis caching | Planned |
-| 📋 Phase 8 | Docker Compose + CI/CD pipeline | Planned |
-| 📋 Phase 9 | Multi-tenant RBAC + team management | Planned |
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
----
-
-<p align="center">
-  Built with ❤️ using <strong>FastAPI</strong>, <strong>Next.js</strong>, <strong>LangGraph</strong>, and <strong>Groq AI</strong>
-</p>
+MIT License — see the `LICENSE` file for details.
